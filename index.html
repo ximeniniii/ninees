@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ninee´s — Born to create, born to be an icon</title>
+<meta name="description" content="Ninee´s es un espacio creativo de expresión personal y artística creado por Ximena Bernal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#131315;
+  --grafito:#1c1b1d;
+  --borde:#27272A;
+  --blanco:#FFFFFF;
+  --gris:#A1A1AA;
+  --titulos:'Montserrat',sans-serif;
+  --editorial:'Playfair Display',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--negro);color:var(--blanco);font-family:var(--titulos);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blanco);outline-offset:3px}
+.bw{filter:grayscale(100%)}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:64px 0}
+h1,h2,h3,h4{font-weight:900;line-height:1.08;text-transform:uppercase}
+h2{font-size:clamp(1.85rem,4.5vw,3rem);letter-spacing:-.5px}
+.editorial{font-family:var(--editorial);font-style:italic;color:var(--gris)}
+.etiqueta{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);font-weight:700}
+
+/* BOTONES */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 26px;font:800 .9375rem var(--titulos);
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;text-align:center;
+  background:var(--blanco);color:#000;border:2px solid var(--blanco);
+  cursor:pointer;transition:transform .15s,background .15s;
+}
+.btn:hover{background:#E4E4E7;transform:translateY(-2px)}
+.btn:active{background:#D4D4D8;transform:none}
+.btn-sec{background:transparent;color:var(--blanco);border:1px solid #52525B}
+.btn-sec:hover{background:var(--borde);border-color:var(--blanco)}
+
+/* NAV */
+.nav{background:#0e0e10;border-bottom:1px solid rgba(68,71,72,.4);padding:10px 24px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px}
+.nav a{
+  text-decoration:none;font-weight:800;font-size:1.125rem;letter-spacing:-.02em;
+  text-transform:uppercase;padding:10px 6px;min-height:44px;display:inline-flex;align-items:center;
+}
+.nav a:hover{text-decoration:underline}
+
+/* INICIO */
+#inicio{padding-top:28px;padding-bottom:64px}
+.logo-hero{width:min(820px,92%);margin:0 auto 28px}
+.barra-blanca-header{height:18px;background:var(--blanco);width:100%;margin-bottom:44px}
+.intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+.intro-col-izq,.intro-col-der{display:grid;gap:28px}
+.intro-grid h1{font-size:clamp(2rem,4.5vw,2.75rem)}
+.lema{font-family:var(--editorial);color:var(--gris);font-size:1rem;margin-top:-20px}
+.foto-crt{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--borde)}
+.intro-texto{padding-top:16px;display:grid;gap:20px}
+.intro-texto blockquote{font-size:1.0625rem;color:#E4E4E7}
+.creado{font-size:.8125rem;letter-spacing:.14em;font-weight:800;padding-top:12px;border-top:1px solid var(--borde)}
+
+/* ORIGINAL ARCHIVE + IDENTIDAD Y ESTILO */
+.original-archive{
+  background:var(--blanco);color:#000;padding:28px;min-height:320px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+}
+.original-archive .oa-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.original-archive img{width:110px;height:auto}
+.original-archive .oa-top span{font-weight:800;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;margin:14px auto 0}
+.original-archive p{font-weight:600;font-size:.9375rem;line-height:1.45;text-align:center;text-transform:uppercase;margin:auto 0}
+
+.identidad-card{position:relative;border:1px solid var(--borde);overflow:hidden;min-height:460px}
+.identidad-card img{width:100%;height:100%;object-fit:cover;object-position:top}
+.identidad-card .overlay{
+  position:absolute;inset:auto 0 0 0;padding:88px 22px 22px;
+  background:linear-gradient(transparent,rgba(0,0,0,.92) 70%);
+}
+.identidad-card h3{font-size:1.55rem;margin-bottom:8px}
+.identidad-card p{font-family:var(--editorial);color:#D4D4D8;font-size:.9375rem}
+
+/* BANDA BLANCA */
+.banda{background:var(--blanco);color:#000;padding:38px 0;border-bottom:1px solid #E4E4E7}
+.banda .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.banda h2{font-size:clamp(1.5rem,3.6vw,2.2rem)}
+.banda small{font-size:.75rem;font-weight:800;letter-spacing:.14em;color:#27272A}
+
+/* UN ESPACIO DISEÑADO PARA TI (FONDO BLANCO COMO EN FIGMA) */
+#espacio{background:var(--blanco);color:#000;padding:56px 0 72px}
+#espacio h2.centro{text-align:center;margin-bottom:44px;font-size:clamp(1.9rem,4.5vw,3.1rem);color:#000}
+.tarjetas-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card-espacio{background:var(--negro);color:var(--blanco);border:1px solid #000;display:flex;flex-direction:column}
+.card-espacio .media{position:relative;overflow:hidden}
+.card-espacio .media img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.card-espacio .estrella-tag{position:absolute;top:12px;right:12px;font-size:1.1rem;color:#000;background:rgba(255,255,255,.8);width:28px;height:28px;display:grid;place-items:center}
+.card-espacio .info{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-espacio .meta-top{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);font-weight:700}
+.card-espacio h3{font-size:1.25rem}
+.card-espacio p{font-family:var(--editorial);color:#D4D4D8;font-size:.9375rem}
+.card-espacio .pie{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--borde);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:.75rem;font-weight:800;letter-spacing:.08em;color:var(--gris);
+}
+.card-espacio .btn{width:100%;margin-top:auto}
+
+/* PLAYLIST + DID YOU KNOW */
+#playlist{background:var(--negro);padding:64px 0}
+.freq-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:start}
+.freq-cita blockquote{font-family:var(--editorial);font-style:italic;font-size:clamp(1.75rem,3.8vw,2.6rem);line-height:1.2;margin:18px 0 28px}
+.player-bar{
+  background:var(--grafito);border:1px solid var(--borde);padding:14px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.player-btn{
+  width:44px;height:44px;border:1px solid var(--blanco);background:var(--blanco);color:#000;
+  font-weight:900;cursor:pointer;flex-shrink:0;
+}
+.player-info strong{display:block;font-size:.8125rem;letter-spacing:.1em}
+.player-info span{display:block;font-size:.8125rem;color:var(--gris)}
+
+.did-you-know{background:var(--grafito);border:1px solid var(--borde);padding:20px}
+.dyk-head{text-align:center;font-weight:900;font-size:1.35rem;letter-spacing:.04em;padding-bottom:14px;border-bottom:1px solid var(--borde);margin-bottom:14px}
+.dyk-cita{font-family:var(--editorial);font-style:italic;color:#E4E4E7;font-size:.9375rem;margin-bottom:16px}
+.dyk-media{display:grid;grid-template-columns:1fr 1fr;background:var(--blanco);margin-bottom:14px}
+.dyk-media img{width:100%;height:220px;object-fit:cover}
+.dyk-wave{position:relative;display:grid;place-items:center;padding:20px;color:#000;font-size:2.5rem;font-weight:900;overflow:hidden}
+.dyk-wave img{position:absolute;width:160px;height:auto;opacity:.12;pointer-events:none}
+.dyk-wave span{position:relative;z-index:1}
+.specs-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:.75rem}
+.specs-3 div{border:1px solid var(--borde);padding:10px}
+.specs-3 span{display:block;color:var(--gris)}
+.specs-3 strong{display:block;color:var(--blanco)}
+
+/* BANDA LO MEJOR APENAS COMIENZA */
+.banda-cierre{background:#0e0e10;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);padding:40px 0}
+.banda-cierre .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.banda-cierre h2{font-size:clamp(1.6rem,3.5vw,2.4rem)}
+.banda-cierre p{font-size:.8125rem;color:var(--gris);margin-top:6px}
+.banda-cierre .acciones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* ============ PORTAFOLIO PÁGINA 2 (A COLOR COMO EN FIGMA) ============ */
+#archivo{background:var(--negro)}
+.dossier-split{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:stretch;margin-bottom:44px}
+.dossier-split.inv{grid-template-columns:.9fr 1.1fr}
+.plate-media{position:relative;border:1px solid var(--borde);overflow:hidden;background:#000}
+.plate-media img{width:100%;height:100%;object-fit:cover;min-height:380px}
+.dossier-info{background:var(--grafito);border:1px solid var(--borde);padding:28px;display:flex;flex-direction:column;gap:14px}
+.dossier-info h3{font-size:clamp(1.6rem,3vw,2.3rem)}
+.meta-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--borde);border-bottom:1px solid var(--borde);font-size:.8125rem}
+.meta-2 span{display:block;color:var(--gris);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.dossier-acciones{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+
+.plates-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:48px}
+.plate-card{background:var(--grafito);border:1px solid var(--borde);display:flex;flex-direction:column}
+.plate-card .plate-media{border:0;border-bottom:1px solid var(--borde)}
+.plate-card .plate-media img{aspect-ratio:4/4.4}
+.plate-card .dossier-info{border:0;flex:1}
+.plate-card .pie-card{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.brief-box{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;
+  padding:32px;background:var(--grafito);border:1px solid var(--borde);
+}
+.brief-box h3{font-size:clamp(1.5rem,3.4vw,2.3rem);margin:8px 0;max-width:24ch}
+
+/* ============ HISTORIA PÁGINA 3 ============ */
+#historia{border-top:1px solid var(--borde)}
+#historia h2.grande{font-size:clamp(2.2rem,7.5vw,4.5rem);text-align:center;margin-bottom:48px;letter-spacing:.04em}
+.perfil-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:start}
+.perfil-grid img.retrato{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--borde)}
+.datos-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.dato{border:1px solid var(--borde);background:var(--grafito);padding:18px}
+.dato h4{font-size:1rem;margin:6px 0 8px}
+.dato p{color:#D4D4D8;font-size:.9375rem}
+.radar-box{border:1px solid var(--borde);background:var(--grafito);padding:18px;margin-top:14px}
+.perfil-col-der h3{font-size:clamp(2rem,4.5vw,3.2rem);margin:8px 0}
+.perfil-col-der .frase{font-weight:800;text-transform:uppercase;margin:18px 0}
+.perfil-col-der p{margin-bottom:16px;color:#E4E4E7}
+.ariana-hist{margin-top:20px;width:100%;max-width:480px;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--borde)}
+
+.manifiesto{margin-top:72px}
+.manifiesto h2{margin-bottom:24px}
+.reglas-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.regla{background:var(--grafito);border:1px solid var(--borde);padding:22px;display:flex;flex-direction:column;gap:10px}
+.regla h3{font-size:1.15rem}
+.regla p{color:#D4D4D8;font-size:.9375rem}
+.regla .regla-pie{margin-top:auto;padding-top:12px;border-top:1px solid var(--borde);font-size:.75rem;font-weight:800;letter-spacing:.08em;color:var(--gris)}
+
+/* ============ CONTACTO (2 COLUMNAS COMO EN FIGMA P3) ============ */
+#contacto{background:var(--negro);border-top:1px solid var(--borde)}
+.contacto-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+.redes-lista{display:grid;gap:16px;margin-top:28px}
+.red-box{background:var(--grafito);border:1px solid var(--borde);padding:20px;text-decoration:none;display:block}
+.red-box:hover{border-color:var(--blanco)}
+.red-box strong{display:block;font-size:1.2rem;text-transform:uppercase;margin-top:10px;text-align:center}
+
+form.form-ninees{background:var(--grafito);border:1px solid var(--borde);padding:28px;display:grid;gap:18px;margin-top:24px}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo label{display:block;font-weight:700;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.campo input,.campo select,.campo textarea{
+  width:100%;font:400 1rem var(--titulos);color:var(--blanco);
+  background:var(--negro);border:1px solid #52525B;padding:12px 14px;min-height:48px;
+}
+.campo textarea{min-height:110px;resize:vertical}
+.campo input::placeholder,.campo textarea::placeholder{color:#8E8E96}
+.radio-4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.radio-op{
+  display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:48px;
+  border:1px solid var(--borde);background:var(--negro);font-size:.8125rem;font-weight:700;cursor:pointer;
+}
+.radio-op input{width:16px;height:16px;accent-color:var(--blanco)}
+form.form-ninees .btn{width:100%}
+
+footer{background:#0e0e10;border-top:1px solid var(--borde);padding:32px 0;color:var(--gris);text-align:center}
+footer p{font-size:.8125rem;letter-spacing:.1em}
+
+@media(max-width:900px){
+  .intro-grid,.banda .wrap,.freq-grid,.dossier-split,.dossier-split.inv,.perfil-grid,.contacto-grid{grid-template-columns:1fr}
+  .intro-texto{padding-top:0}
+  .tarjetas-3,.plates-2{grid-template-columns:1fr}
+  .reglas-4{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  section{padding:48px 0}
+  .reglas-4,.datos-2,.form-2,.radio-4,.specs-3{grid-template-columns:1fr}
+  form.form-ninees,.dossier-info{padding:20px}
+  .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-inner" aria-label="Navegación principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#this-is-ninees">This is Ninee´s</a>
+    <a href="#espacio">Para ti</a>
+    <a href="#playlist">Playlist</a>
+    <a href="#historia">Creadora</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section id="inicio">
+  <div class="wrap">
+    <img class="logo-hero" src="img/logo.png" alt="Logotipo de Ninee´s">
+  </div>
+  <div class="barra-blanca-header" aria-hidden="true"></div>
+
+  <div class="wrap" id="this-is-ninees">
+    <div class="intro-grid">
+      <div class="intro-col-izq">
+        <h1>This is Ninee´s</h1>
+        <p class="lema">born to create, born to be an icon</p>
+        <img class="foto-crt bw" src="img/crt.webp" alt="Botas de piel sobre una televisión Sony con el logo de Ninee´s">
+        <div class="original-archive">
+          <div class="oa-top">
+            <img src="img/estrella.png" alt="Estrella de Ninee´s">
+            <span>Original Archive</span>
+          </div>
+          <p>Este espacio reúne una selección de trabajos, proyectos y propuestas visuales que reflejan diferentes etapas de mi proceso creativo. Cada pieza tiene un concepto y una intención propia, desde su desarrollo inicial hasta su resultado final.</p>
+        </div>
+      </div>
+
+      <div class="intro-col-der">
+        <div class="intro-texto">
+          <blockquote>“Ninee’s se plantea como una plataforma y un espacio creativo de expresión personal y artística, capaz de adaptarse, crecer y transformarse con el tiempo, manteniendo siempre como núcleo la autenticidad y la conexión con la creatividad.”</blockquote>
+          <p class="editorial">Creamos una identidad a partir de ideas, intereses y distintas formas de expresión. Ahora queremos abrir este espacio a nuevas perspectivas, donde puedas explorar, participar y compartir aquello que también te inspira. Porque la creatividad no tiene una sola dirección.</p>
+          <p class="creado">CREADO POR: XIMENA BERNAL</p>
+        </div>
+
+        <article class="identidad-card">
+          <img class="bw" src="img/kenia.webp" alt="Retrato en blanco y negro de Kenia Os con saco negro y lentes oscuros">
+          <div class="overlay">
+            <h3>Identidad y estilo</h3>
+            <p>Kenia Os es una de mis referencias dentro de la música y la cultura pop. Su estética y propuesta visual forman parte de las influencias que inspiran mi creatividad.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="banda">
+  <div class="wrap">
+    <h2>Conoce más de la historia de Ninee´s</h2>
+    <div style="display:flex;gap:32px;justify-content:flex-end;flex-wrap:wrap">
+      <small>// IMAGINE</small>
+      <small>// CREATE</small>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PARA TI (FONDO BLANCO) ============ -->
+<section id="espacio">
+  <div class="wrap">
+    <h2 class="centro">Un espacio diseñado para ti</h2>
+
+    <div class="tarjetas-3">
+      <article class="card-espacio">
+        <div class="media">
+          <img class="bw" src="img/crt.webp" alt="Botas de piel sobre televisión Sony con el logo de Ninee´s" loading="lazy">
+          <span class="estrella-tag" aria-hidden="true">★</span>
+        </div>
+        <div class="info">
+          <div class="meta-top"><span></span><span>NINEE´S</span></div>
+          <h3>De una idea a una identidad</h3>
+          <p>Forma parte de este nuevo proyecto y convierte tus ideas e inspiraciones en una realidad, en un solo lugar.</p>
+          <div class="pie"><span>Regístrate en Ninee´s</span><span>www.ninees.com</span></div>
+        </div>
+      </article>
+
+      <article class="card-espacio">
+        <div class="media">
+          <img class="bw" src="img/ariana.webp" alt="Retrato en blanco y negro de Ariana Grande" loading="lazy">
+          <span class="estrella-tag" aria-hidden="true">★</span>
+        </div>
+        <div class="info">
+          <span class="etiqueta">Fan zone</span>
+          <h3>Ariana Grande</h3>
+          <p>Un espacio dedicado a artistas, música y cultura pop. ¿Cuál es tu era favorita de Ariana?</p>
+          <a class="btn" href="#contacto">Vota por tu era favorita</a>
+        </div>
+      </article>
+
+      <article class="card-espacio">
+        <div class="media">
+          <img class="bw" src="img/torre-eifel.webp" alt="Fotografía en blanco y negro de la Torre Eiffel" loading="lazy">
+          <span class="estrella-tag" aria-hidden="true">★</span>
+        </div>
+        <div class="info">
+          <div class="meta-top"><span>Le´ tour eifel</span><span>el arte de la fotografía</span></div>
+          <h3>Portafolio Ninee´s</h3>
+          <p>Quiero plasmar lo que veo y lo que parece irreal, fotografiar las cosas que nunca antes creí ver con mis propios ojos, que las personas puedan ver lo que yo veo.</p>
+          <div class="pie"><span></span><span>autor: Ximena Bernal</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAYLIST + DID YOU KNOW ============ -->
+<section id="playlist">
+  <div class="wrap">
+    <div class="freq-grid">
+      <div class="freq-cita">
+        <p class="editorial" style="font-size:.9375rem;color:#E4E4E7">● ponle play a esta playlist pensada para que disfrutes de este espacio mientras suenan las canciones del momento.</p>
+        <blockquote>“El soundtrack de tu visita por este espacio.”</blockquote>
+        <div class="player-bar">
+          <button class="player-btn" type="button" id="play-btn" aria-label="Reproducir o pausar pista">▶</button>
+          <div class="player-info">
+            <strong>NINEE'S PLAYLIST // VOL. 09</strong>
+            <span>CURRENT TRACK: Ariana Grande — Hate that I made you love me</span>
+          </div>
+          <span class="etiqueta" id="play-estado">LISTO</span>
+        </div>
+      </div>
+
+      <aside class="did-you-know" aria-label="Did you know">
+        <h3 class="dyk-head">DID YOU KNOW?</h3>
+        <p class="dyk-cita">"Ariana coescribió esta canción junto a Max Martin e Ilya Salmanzadeh, dos colaboradores recurrentes en su carrera. Incluso la describió como una de sus canciones favoritas que ha escrito."</p>
+        <div class="dyk-media">
+          <img class="bw" src="img/ariana-nota.webp" alt="Retrato de Ariana Grande en blanco y negro" loading="lazy">
+          <div class="dyk-wave" aria-hidden="true">
+            <img src="img/estrella.png" alt="">
+            <span>ıllıllı</span>
+          </div>
+        </div>
+        <div class="specs-3">
+          <div><span>Artista</span><strong>Ariana Grande</strong></div>
+          <div><span>Álbum</span><strong>PETAL</strong></div>
+          <div><span>Canción</span><strong>Hate that i made...</strong></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<div class="banda-cierre">
+  <div class="wrap">
+    <div>
+      <h2>Lo mejor apenas comienza</h2>
+      <p>DISEÑO · FOTOGRAFÍA · ILUSTRACIÓN · CREATIVIDAD</p>
+      <p>© 2026 Ninee´s. Todos los derechos reservados.</p>
+    </div>
+    <div class="acciones">
+      <a class="btn" href="#contacto">Contact studio</a>
+      <a class="btn btn-sec" href="#archivo">Explore archive [02]</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PORTAFOLIO PÁGINA 2 (OBRAS A COLOR) ============ -->
+<section id="archivo">
+  <div class="wrap">
+    <article class="dossier-split">
+      <div class="plate-media">
+        <img src="img/britney.webp" alt="Póster duotono rosa de Britney Spears" loading="lazy">
+      </div>
+      <div class="dossier-info">
+        <span class="editorial" style="font-size:.9375rem">Personaliza el tuyo</span>
+        <span class="etiqueta">Poster digital e impreso</span>
+        <h3>Del portafolio</h3>
+        <p class="editorial">"Este fue uno de mis proyectos favoritos por hacer, POSTER de Britney spears configurado para su impresión en tamaño original, su medida es de 60cm x 90 cm, impreso en alta calidad y en papel fotográfico semibrillante para un acabado increíble."</p>
+        <p style="color:#D4D4D8">Se utilizó la técnica duotono que a simple vista no logran verse pero son pequeños puntos de colores de distintos tonos que forman el color y la forma de la imagen. Con efectos que hacen destacar brillos, sombras y detalles que hacen aún más interesante el proyecto.</p>
+        <div class="dossier-acciones">
+          <a class="btn" href="#contacto">Explore full poster →</a>
+          <span class="etiqueta">Inspection 4K</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="dossier-split inv">
+      <div class="dossier-info">
+        <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--gris);font-weight:700"><span>Tamaño tabloide</span><span>2025</span></div>
+        <span class="etiqueta">Poster digital e impreso</span>
+        <h3>Chun Li — Diseño en combate</h3>
+        <div class="meta-2">
+          <div><span>Personaje</span><strong>Chun li</strong></div>
+          <div><span>Técnica</span><strong>Dibujo digital y composición digital</strong></div>
+        </div>
+        <p class="editorial">"Sin duda uno de los proyectos que me hicieron descubrir lo increíble que es experimentar y fusionar distintas técnicas. Es un proyecto que no me hubiera imaginado lograr."</p>
+        <p style="color:#D4D4D8">La ilustración del personaje principal "CHUN LI" está hecha totalmente desde cero y dibujada digitalmente, con texturas agregadas en un programa especializado en edición de fotos, mientras que el fondo es una composición de distintas imágenes para lograr ese efecto.</p>
+        <div class="dossier-acciones">
+          <a class="btn btn-sec" href="#contacto">Explore full poster →</a>
+          <span class="etiqueta">Inspection 4K</span>
+        </div>
+      </div>
+      <div class="plate-media">
+        <img src="img/chunli.webp" alt="Ilustración digital a color de Chun Li" loading="lazy">
+      </div>
+    </article>
+
+    <div class="plates-2">
+      <article class="plate-card">
+        <div class="plate-media">
+          <img src="img/frida.webp" alt="Réplica tradicional de retrato de Frida Kahlo" loading="lazy">
+        </div>
+        <div class="dossier-info">
+          <span class="etiqueta" style="text-align:right;display:block">Dibujo tradicional</span>
+          <h3>Réplica de obra de Frida Kahlo</h3>
+          <p class="etiqueta">Estudio de Frida Kahlo</p>
+          <div class="meta-2">
+            <div><span>Medida</span><strong>17.8cm x 25.4 cm</strong></div>
+            <div><span>Técnica</span><strong>Lápices de color y plumones de alcohol</strong></div>
+          </div>
+          <p class="editorial">"Tuve la oportunidad de exponer esta obra en un museo de arte junto a más obras de artistas locales, una nueva experiencia que me inclina hacia el mundo del arte."</p>
+          <p style="color:#D4D4D8;font-size:.9375rem">Esta obra también es resultado de todo lo que aprendimos y descubrimos, gracias a la maestra Historia del Arte impartida por la maestra Frida Izaguirre, conocimos grandes artistas y obras que marcaron la historia.</p>
+          <div class="pie-card">
+            <a class="btn btn-sec" href="#contacto">Más sobre esta obra</a>
+            <span class="editorial">by Ximena Bernal</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="plate-card">
+        <div class="plate-media">
+          <img src="img/oleo.webp" alt="Pintura al óleo Oh Well" loading="lazy">
+        </div>
+        <div class="dossier-info">
+          <span class="etiqueta">Pintura</span>
+          <h3>Pintura al óleo — Oh Well</h3>
+          <div class="meta-2">
+            <div><span>Medida</span><strong>20 cm x 30 cm</strong></div>
+            <div><span>Técnica</span><strong>Óleo</strong></div>
+          </div>
+          <p class="editorial">"Ariana Grande siempre estará presente en mi arte, es lo que me inspira a crear y a equivocarme para aprender de ello."</p>
+          <p style="color:#D4D4D8;font-size:.9375rem">Una de mis pinturas favoritas para la materia Pintura al Óleo impartida por la maestra Paola Echeagaray quien nos ha encaminado en distintas técnicas y nos ha ayudado a mejorar y encontrar nuestras técnicas favoritas.</p>
+          <div class="pie-card">
+            <a class="btn btn-sec" href="#contacto">Más sobre esta obra</a>
+            <span class="editorial">by Ximena Bernal</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="brief-box">
+      <div>
+        <span class="etiqueta">Toda creación deja una huella</span>
+        <h3>El arte termina en la obra, pero comienza en quien se atreve a crear</h3>
+        <p class="editorial">Sigue navegando para descubrir más sobre ninee´s, el arte, la música y el crear ARTE.</p>
+      </div>
+      <div>
+        <a class="btn" href="#contacto">Quiero crear →</a>
+        <p class="etiqueta" style="margin-top:8px">• Descubre cómo puedes empezar a crear tu propio Arte</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORIA PÁGINA 3 ============ -->
+<section id="historia">
+  <div class="wrap">
+    <h2 class="grande">Detrás de Ninee´s</h2>
+
+    <div class="perfil-grid">
+      <div>
+        <img class="retrato bw" src="img/ximena.webp" alt="Retrato en blanco y negro de Ximena Bernal sonriendo">
+        <div class="datos-2">
+          <div class="dato"><h4>Diseñadora Gráfica</h4><span class="etiqueta">19 AÑOS</span><p style="margin-top:6px">Fotografía, dirección de arte, ilustración y producción audiovisual.</p></div>
+          <div class="dato"><span class="etiqueta">My approach</span><h4>Perspectiva</h4><p>Me interesa combinar referencias, experimentar con estilos y desarrollar propuestas con identidad propia.</p></div>
+        </div>
+        <div class="radar-box">
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;font-weight:800;letter-spacing:.1em;margin-bottom:6px">
+            <span>DISCIPLINE RADAR</span><span>2019—PRESENT</span>
+          </div>
+          <p style="font-size:.8125rem;color:var(--gris)">CREATIVE DIRECTION · RUNWAY ARCHIVAL · SUBVERSIVE EDITORIAL · SONIC CURATION</p>
+        </div>
+        <p style="margin-top:18px;color:#E4E4E7">"Lo que comenzó como un proyecto universitario que terminó convirtiéndose en una oportunidad para crear algo propio. Una idea que fue tomando forma hasta transformarse en una identidad que hoy quiero seguir desarrollando más allá del aula. Encontré en él la oportunidad de construir algo que me representara y que pudiera crecer conmigo, más allá de una idea."</p>
+        <p class="etiqueta" style="margin-top:14px">ximenini archive</p>
+      </div>
+
+      <div class="perfil-col-der">
+        <p class="etiqueta">— Design your own reality</p>
+        <h3>Ximena Bernal</h3>
+        <p class="editorial" style="font-size:1.55rem">la mente detrás de ninee´s</p>
+        <p class="frase">"Ninee’s es una pequeña extensión de quién soy. Nació de querer crear algo propio, un lugar donde mis ideas, gustos e inquietudes pudieran convivir y evolucionar conmigo."</p>
+        <p>Mi creatividad se alimenta de todo aquello que me inspira: el arte, la música, la moda y la cultura visual. <strong class="editorial" style="color:#fff">Ariana Grande ha sido una influencia importante en mis gustos y en mi interés por la estética y la expresión artística.</strong></p>
+        <p class="editorial" style="font-size:1.25rem;color:#fff">Hola mi nombre es Ximena Bernal y aquí te cuento la historia detrás de este increíble proyecto.</p>
+        <p style="color:#D4D4D8">“Ninee’s se plantea como una plataforma y un espacio creativo de expresión personal y artística, capaz de adaptarse, crecer y transformarse con el tiempo, manteniendo siempre como núcleo la autenticidad y la conexión con la creatividad.”</p>
+        <img class="ariana-hist bw" src="img/ariana2.webp" alt="Retrato en blanco y negro de Ariana Grande" loading="lazy">
+      </div>
+    </div>
+
+    <div class="manifiesto">
+      <h2>Historia y origen de Ninee´s</h2>
+      <div class="reglas-4">
+        <article class="regla">
+          <span class="etiqueta">[01]</span>
+          <h3>Nombre</h3>
+          <p>Surge de un apodo cercano (Ximenini, Nini) combinado con una fonética tailandesa (Nee’s), lo que le da a la marca un carácter íntimo y distintivo.</p>
+          <div class="regla-pie">nee = ni · fonética tailandesa</div>
+        </article>
+        <article class="regla">
+          <span class="etiqueta">[02]</span>
+          <h3>Identidad</h3>
+          <p>Ninee´s se concibe como una parte de mi identidad: un espacio donde la creatividad, la autenticidad y la búsqueda de una voz y un estilo propio se encuentran.</p>
+        </article>
+        <article class="regla">
+          <span class="etiqueta">[03]</span>
+          <h3>Inspiración</h3>
+          <p>La relación entre arte, música y tendencias; busca generar curiosidad y una conexión emocional con un público joven interesado en el diseño y la cultura visual.</p>
+        </article>
+        <article class="regla">
+          <span class="etiqueta">[04]</span>
+          <h3>Objetivo</h3>
+          <p>Su objetivo es comunicar una personalidad espontánea, segura y creativa, en constante evolución. Guiar a las personas a encontrar su identidad a través de los medios artísticos que nos rodean.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto">
+  <div class="wrap">
+    <div class="contacto-grid">
+      <div>
+        <h2>Contáctanos</h2>
+        <div class="redes-lista">
+          <!-- ALUMNA: cambia estos enlaces "#" por los links reales de tus redes -->
+          <a class="red-box" href="https://www.instagram.com/ni._nees?gwpx=NHlsMGpnNXY4eXd3&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Ninee´s"><span class="etiqueta">instagram</span><strong>@NI._NEES</strong></a>
+          <a class="red-box" href="#" aria-label="TikTok de Ninee´s"><span class="etiqueta">tik tok</span><strong>@NINEES</strong></a>
+          <a class="red-box" href="#inicio" aria-label="Página web de Ninee´s"><span class="etiqueta">página web</span><strong>WWW.NINEES.COM</strong></a>
+        </div>
+        <p class="etiqueta" style="margin-top:20px;line-height:1.6">Gracias por navegar en ninee´s, muy pronto te avisaremos cuando esta página se actualice, espero hayas disfrutado del contenido, vuelve pronto.</p>
+      </div>
+
+      <div>
+        <h2>Es tu turno de contarnos sobre ti</h2>
+        <p class="editorial" style="margin-top:8px">Regístrate para participar en futuras dinámicas, tú también puedes formar parte de la identidad de ninee´s.</p>
+
+        <!-- ALUMNA: reemplaza TU_CODIGO por el código de tu formulario en formspree.io -->
+        <form class="form-ninees" action="https://formspree.io/f/TU_CODIGO" method="POST">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="etiqueta" style="white-space:nowrap">● Conecta con ninee´s</span>
+            <span class="etiqueta">sobre ti</span>
+          </div>
+
+          <div class="form-2">
+            <div class="campo">
+              <label for="nombre">Nombre y apellido *</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Sofía Martínez" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="pasatiempo">Tu pasatiempo fav</label>
+              <input type="text" id="pasatiempo" name="pasatiempo" placeholder="Ej. Fotografía / Dibujo">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico (email) *</label>
+            <input type="email" id="correo" name="email" placeholder="tucorreo@ejemplo.com" autocomplete="email" required>
+          </div>
+
+          <div class="campo">
+            <label>Discipline requested</label>
+            <div class="radio-4">
+              <label class="radio-op"><input type="radio" name="disciplina" value="Art Direction" checked> Art Direction</label>
+              <label class="radio-op"><input type="radio" name="disciplina" value="Styling/Runway"> Styling / Runway</label>
+              <label class="radio-op"><input type="radio" name="disciplina" value="Archive Loan"> Archive Loan</label>
+              <label class="radio-op"><input type="radio" name="disciplina" value="Bespoke Zine"> Bespoke Zine</label>
+            </div>
+          </div>
+
+          <div class="form-2">
+            <div class="campo">
+              <label for="timeline">Execution timeline</label>
+              <select id="timeline" name="timeline">
+                <option value="Immediate (Q2 2025)">Immediate (Q2 2025)</option>
+                <option value="Q3 2025">Q3 2025</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="presupuesto">Budget allocation (USD)</label>
+              <select id="presupuesto" name="presupuesto">
+                <option value="$10,000 - $25,000">$10,000 — $25,000</option>
+                <option value="$2,500 - $10,000">$2,500 — $10,000</option>
+                <option value="A definir">A definir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="opinion">Opinión y sugerencia // preguntas *</label>
+            <textarea id="opinion" name="mensaje" placeholder="Cuéntanos tus ideas o qué te gustaría ver en Ninee´s..." required></textarea>
+          </div>
+
+          <button class="btn" type="submit">Enviar →</button>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--gris)">
+            <span>Regístrate para recibir updates de ninee´s</span>
+            <span>ninee´s 2026 by Ximena Bernal</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>DISEÑO · FOTOGRAFÍA · ILUSTRACIÓN · CREATIVIDAD · ARTISTAS · PRODUCCIÓN AUDIOVISUAL</p>
+    <p style="margin-top:6px">© 2026 Ninee´s. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+const playBtn = document.getElementById('play-btn');
+const playEstado = document.getElementById('play-estado');
+if (playBtn) {
+  playBtn.addEventListener('click', () => {
+    const activo = playBtn.textContent === '❚❚';
+    playBtn.textContent = activo ? '▶' : '❚❚';
+    playEstado.textContent = activo ? 'LISTO' : 'SONANDO';
+  });
+}
+</script>
+</body>
+</html>
